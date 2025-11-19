@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Redirect to login if accessing root
+DirectoryIndex login.php
+
+# Prevent access to sensitive files
+<Files "config.php">
+    Deny from all
+</Files>
+
+<Files "database.sql">
+    Deny from all
+</Files>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
